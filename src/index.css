@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(20, 20, 22, 0.65);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .glass-panel-active {
+    background: rgba(20, 20, 22, 0.85);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 25px rgba(87, 27, 193, 0.25);
+  }
+
+  .scrollbar-none::-webkit-scrollbar,
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none,
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+
+  /* --- CYBERPUNK CUSTOM SCROLLBAR UTILITIES --- */
+  .cyber-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  .cyber-scrollbar::-webkit-scrollbar-track {
+    background: rgba(10, 14, 23, 0.7);
+    border-radius: 9999px;
+  }
+  .cyber-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #a855f7 0%, #06b6d4 100%);
+    border-radius: 9999px;
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
+  }
+  .cyber-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #c084fc 0%, #22d3ee 100%);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+  }
+  .cyber-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #a855f7 rgba(10, 14, 23, 0.7);
+  }
+}
+
+/* Global Futuristic Cyberpunk Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(3, 7, 18, 0.85);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b5cf6 0%, #06b6d4 100%);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a855f7 0%, #22d3ee 100%);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #8b5cf6 rgba(3, 7, 18, 0.85);
+}
+
+/* --- SAYFA GEÇİŞ ANİMASYONLARI (SLIDE-FADE) --- */
+.slide-fade-enter {
+  opacity: 0;
+  transform: translateX(15px);
+}
+.slide-fade-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.slide-fade-exit {
+  opacity: 1;
+  transform: translateX(0);
+}
+.slide-fade-exit-active {
+  opacity: 0;
+  transform: translateX(-15px);
+  transition: all 0.2s cubic-bezier(0.55, 0.085, 0.68, 0.53);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #030712;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}

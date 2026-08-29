@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="cyberGrad512" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <filter id="glow512" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#030712"/>
+  <rect x="16" y="16" width="480" height="480" rx="100" fill="none" stroke="url(#cyberGrad512)" stroke-width="8" opacity="0.6"/>
+  <!-- Cyber X Icon -->
+  <g filter="url(#glow512)">
+    <path d="M140 128 L372 384 M372 128 L140 384" stroke="url(#cyberGrad512)" stroke-width="42" stroke-linecap="round"/>
+    <circle cx="256" cy="256" r="38" fill="#030712" stroke="#06b6d4" stroke-width="10"/>
+    <circle cx="256" cy="256" r="14" fill="#22d3ee"/>
+  </g>
+</svg>
